@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoBrilho Estética Automotiva | Agendamento Online</title>
+    <style>
+        /* Reset e Estilos Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* Azul escuro moderno */
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: #090d16;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: #38bdf8; /* Azul elétrico */
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn-header {
+            background-color: #25D366;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-header:hover {
+            background-color: #1ebe5d;
+        }
+
+        /* Seção Principal (Hero) */
+        .hero {
+            background: linear-gradient(rgba(9, 13, 22, 0.78), rgba(9, 13, 22, 0.88)), 
+                        url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1350&q=80') center/cover;
+            min-height: 78vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.7rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+            max-width: 740px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 620px;
+            margin-bottom: 30px;
+        }
+
+        .btn-principal {
+            background-color: #38bdf8;
+            color: #090d16;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
+        }
+
+        .btn-principal:hover {
+            background-color: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        /* Serviços */
+        .servicos {
+            padding: 70px 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #38bdf8;
+        }
+
+        .subtitulo-secao {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 45px;
+        }
+
+        .grid-servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card-servico {
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s;
+        }
+
+        .card-servico:hover {
+            border-color: #38bdf8;
+            transform: translateY(-4px);
+        }
+
+        .card-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .card-topo h3 {
+            font-size: 1.2rem;
+            color: #ffffff;
+        }
+
+        .preco {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #38bdf8;
+            white-space: nowrap;
+        }
+
+        .card-servico p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-card {
+            display: block;
+            text-align: center;
+            background-color: transparent;
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-card:hover {
+            background-color: #38bdf8;
+            color: #090d16;
+        }
+
+        /* Diferenciais */
+        .banner-destaque {
+            background-color: #1e293b;
+            border-top: 1px solid #334155;
+            border-bottom: 1px solid #334155;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .banner-destaque h2 {
+            font-size: 1.85rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .banner-destaque p {
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+        }
+
+        /* Horários e Localização */
+        .info-section {
+            padding: 60px 5%;
+        }
+
+        .info-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .info-box h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        .info-box p {
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #090d16;
+            text-align: center;
+            padding: 25px 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* Botão Flutuante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            z-index: 999;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #1ebe5d;
+            transform: scale(1.05);
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .logo {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo">AutoBrilho</div>
+        <a href="https://wa.me/5541999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20serviço%20para%20meu%20carro." target="_blank" class="btn-header">Agendar Vaga</a>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero">
+        <h1>Seu carro com <span>brilho de zero km</span> para viajar neste fim de ano</h1>
+        <p>Lavagem detalhada, higienização interna e polimento técnico com produtos profissionais que protegem a pintura.</p>
+        <a href="https://wa.me/5541999999999?text=Olá!%20Vi%20o%20site%20e%20quero%20agendar%20um%20horário." target="_blank" class="btn-principal">Agendar pelo WhatsApp</a>
+    </section>
+
+    <!-- Tabela de Serviços -->
+    <section class="servicos" id="servicos">
+        <h2 class="titulo-secao">Nossos Serviços</h2>
+        <p class="subtitulo-secao">Valores para veículos de passeio (consulte SUVs e caminhonetes no WhatsApp)</p>
+
+        <div class="grid-servicos">
+            <div class="card-servico">
+                <div>
+                    <div class="card-topo">
+                        <h3>Lavagem Técnica</h3>
+                        <span class="preco">R$ 60</span>
+                    </div>
+                    <p>Lavagem externa com shampoo neutro, limpeza de caixas de roda, aspiração interna e pretinho nos pneus.</p>
+                </div>
+                <a href="https://wa.me/5541999999999?text=Olá!%20Quero%20agendar%20uma%20Lavagem%20Técnica." target="_blank" class="btn-card">Agendar Lavagem</a>
+            </div>
+
+            <div class="card-servico">
+                <div>
+                    <div class="card-topo">
+                        <h3>Higienização Interna</h3>
+                        <span class="preco">R$ 220</span>
+                    </div>
+                    <p>Limpeza profunda de bancos, teto, carpetes e painel com extratora, eliminando manchas e odores.</p>
+                </div>
+                <a href="https://wa.me/5541999999999?text=Olá!%20Quero%20agendar%20Higienização%20Interna." target="_blank" class="btn-card">Agendar Higienização</a>
+            </div>
+
+            <div class="card-servico">
+                <div>
+                    <div class="card-topo">
+                        <h3>Polimento + Vitrificação</h3>
+                        <span class="preco">R$ 450</span>
+                    </div>
+                    <p>Remoção de riscos superficiais, restauração do brilho intenso e proteção duradoura contra sol e chuva.</p>
+                </div>
+                <a href="https://wa.me/5541999999999?text=Olá!%20Tenho%20interesse%20no%20Polimento%20%2B%20Vitrificação." target="_blank" class="btn-card">Solicitar Orçamento</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destaque -->
+    <section class="banner-destaque">
+        <h2>Atendimento com Hora Marcada</h2>
+        <p>Não perca tempo em filas. Reserve seu horário pelo WhatsApp e deixe seu carro em boas mãos.</p>
+        <a href="https://wa.me/5541999999999?text=Olá!%20Quais%20horários%20vocês%20têm%20disponíveis%20esta%20semana?" target="_blank" class="btn-principal">Ver Horários Livres</a>
+    </section>
+
+    <!-- Horários e Localização -->
+    <section class="info-section">
+        <div class="info-grid">
+            <div class="info-box">
+                <h3>Horário de Funcionamento</h3>
+                <p>Segunda a Sexta: 08h às 18h30</p>
+                <p>Sábado: 08h às 16h</p>
+                <p>Domingo: Fechado</p>
+            </div>
+            <div class="info-box">
+                <h3>Onde Estamos</h3>
+                <p>Rua das Oficinas, 890 - Bairro Industrial</p>
+                <p>Espaço coberto e seguro</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>© 2026 AutoBrilho Estética Automotiva. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Botão Flutuante -->
+    <a href="https://wa.me/5541999999999?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento." target="_blank" class="whatsapp-float">
+        WhatsApp
+    </a>
+
+</body>
+</html>
